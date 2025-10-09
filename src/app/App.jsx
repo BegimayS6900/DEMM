@@ -8,7 +8,6 @@ import Layout from '../layout/Layout';
 import HomePage from '../pages/HomePage/HomePage';
 import ShopPage from '../pages/ShopPage/ShopPage';
 import AboutUsPage from '../pages/AboutUsPage/AboutUsPage';
-// import CallbackModal from '../pages/CallbackModal/CallbackModal'; <-- Этот импорт больше не нужен
 import Smesiteli from '../pages/Smesitele/Smesiteli';
 import DushevyeSistemy from '../pages/DushevyeSistemy/DushevyeSistemy';
 import DushevyeStoiki from '../pages/DushevyeStoiki/DushevyeStoiki';
