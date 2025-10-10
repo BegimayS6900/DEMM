@@ -1,11 +1,10 @@
 import React from 'react';
 import { MapPin, Clock, Phone } from 'lucide-react';
-import { useTranslation } from "react-i18next"; // 👈 Добавили i18n
+import { useTranslation } from "react-i18next"; 
 
 const ShopPage = () => {
-    const { t } = useTranslation('translation'); // 👈 Инициализация i18n
+    const { t } = useTranslation('translation'); 
 
-    // Данные магазинов теперь динамически извлекаются из файлов локализации
     const shopLocations = [
         { 
             city: t('shop.storeVefaCity'), 
@@ -37,7 +36,6 @@ const ShopPage = () => {
             </p>
             
             <div className="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                {/* Левая колонка - Список магазинов */}
                 <div className="lg:col-span-1 xl:col-span-2">
                     <ul className="space-y-6">
                         {shopLocations.map((shop, index) => (

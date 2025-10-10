@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from 'react';
-import { useTranslation } from 'react-i18next'; // Добавили i18n
+import { useTranslation } from 'react-i18next'; 
 import { fetchShopItems } from '../../axios/index';
 import { Heart, ShoppingCart, Trash2 } from 'lucide-react';
 import { CartContext } from '../../context/CartContext';
@@ -7,35 +7,33 @@ import { FavoritesContext } from '../../context/FavoritesContext';
 import { Link } from 'react-router-dom';
 
 const DushevyeSistemy = () => {
-    const { t } = useTranslation('translation'); // Инициализация i18n
+    const { t } = useTranslation('translation'); 
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     
-    // Контекст корзины
+
     const { cartItems, addToCart, removeFromCart } = useContext(CartContext);
     
-    // Контекст избранного
+
     const { favoritesItems, addToFavorites, removeFromFavorites, isFavorite } = useContext(FavoritesContext);
 
     useEffect(() => {
         fetchShopItems()
             .then(response => {
-                // Фильтрация товаров (оставили как есть, с ID 21 по 40)
                 const filteredItems = response.data.filter(item => item.id >= 21 && item.id <= 40);
                 setItems(filteredItems);
                 setLoading(false);
             })
             .catch(() => {
-                // Используем ключ локализации
                 setError(t('details.errorLoading'));
                 setLoading(false);
             });
-    }, [t]); // Добавили 't' в зависимости
+    }, [t]);
 
-    // --- ВСЯ ЛОГИКА ОСТАЕТСЯ ПРЕЖНЕЙ ---
+
     const isItemInCart = (itemId) => {
-        // Убедимся, что сравниваем одинаковые типы, если ID могут быть разными (как в Aktsii)
+
         return cartItems.some(cartItem => String(cartItem.id) === String(itemId));
     };
 
@@ -64,12 +62,9 @@ const DushevyeSistemy = () => {
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-8">
-            {/* Используем ключ для заголовка */}
+
             <h1 className="text-5xl text-[#213F74] font-bold mb-6">{t('DushevyeSistemy')}</h1> 
-            
-            {/* ИЗМЕНЕННЫЙ АДАПТИВНЫЙ МАКЕТ (как в Smesiteli и Aktsii) 
-                grid-cols-2 (default) -> sm:grid-cols-2 -> lg:grid-cols-4 
-            */}
+
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {items.map(item => {
                     const isInCart = isItemInCart(item.id);
@@ -86,16 +81,15 @@ const DushevyeSistemy = () => {
                                         <img
                                             src={item.image[0]}
                                             alt={item.name || item.proizvoditel}
-                                            // Высота h-80 для единообразия
+
                                             className="w-full h-80 object-cover" 
                                         />
                                     )}
                                     
-                                    {/* КНОПКА СЕРДЕЧКО - подключена к ИЗБРАННОМУ */}
                                     <button
                                         className="absolute top-2 left-2 bg-white rounded-full p-1 hover:bg-gray-100 shadow-md z-10"
                                         onClick={(e) => handleToggleFavorite(e, item)}
-                                        aria-label={t(isInFavorites ? 'favorites.remove' : 'favorites.add')} // Используем ключ
+                                        aria-label={t(isInFavorites ? 'favorites.remove' : 'favorites.add')} 
                                     >
                                         <Heart
                                             size={24}
@@ -105,7 +99,6 @@ const DushevyeSistemy = () => {
                                         />
                                     </button>
                                     
-                                    {/* Бейджик Скидка */}
                                     {item.skidka && Number(item.skidka) > 0 && (
                                         <span className="absolute top-2 right-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded z-10">
                                             -{item.skidka}%
@@ -116,7 +109,6 @@ const DushevyeSistemy = () => {
                                 <div className="p-4 flex flex-col flex-grow">
                                     <h2 className="text-lg font-semibold mb-1 group-hover:text-[#213F74] transition duration-200">{item.name || item.proizvoditel}</h2>
                                     <p className="text-gray-600 text-sm mb-3">
-                                        {/* Используем ключ для "Производитель" */}
                                         {t('details.manufacturer')}: <span className="font-medium">{item.proizvoditel}</span>
                                     </p>
 
@@ -130,8 +122,6 @@ const DushevyeSistemy = () => {
                                             {discountedPrice.toLocaleString('ru-RU')} ₽
                                         </div>
                                     </div>
-
-                                    {/* ОСНОВНАЯ КНОПКА - подключена к КОРЗИНЕ */}
                                     <button
                                         onClick={(e) => handleCartButtonClick(e, item)}
                                         className={`flex items-center justify-center gap-2 w-full px-4 py-2 text-sm font-bold text-white rounded-full shadow transition duration-300 ${
@@ -140,7 +130,6 @@ const DushevyeSistemy = () => {
                                                 : 'bg-[#213F74] hover:bg-[#002D79]' 
                                         }`}
                                     >
-                                        {/* Используем ключи для "Удалить" / "Добавить" */}
                                         {isInCart ? (
                                             <>
                                                 <Trash2 size={18} />

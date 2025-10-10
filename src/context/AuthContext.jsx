@@ -4,10 +4,9 @@ import { message } from 'antd';
 
 export const AuthContext = createContext();
 
-// Базовые URL'ы API
 const API_URL = "https://api.escuelajs.co/api/v1/auth";
 const USER_API_URL = "https://api.escuelajs.co/api/v1/users/";
-const REFRESH_INTERVAL = 1000 * 60 * 15; // Обновление токена каждые 15 минут
+const REFRESH_INTERVAL = 1000 * 60 * 15;
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
@@ -15,11 +14,7 @@ export const AuthProvider = ({ children }) => {
     const [refreshToken, setRefreshToken] = useState(() => localStorage.getItem('refreshToken'));
     const [loading, setLoading] = useState(true);
 
-    // =========================================================
-    // 👇 ИСПРАВЛЕНИЕ: Добавлены fetchProfile и refreshAuthToken
-    // =========================================================
 
-    // Получение данных профиля пользователя
     const fetchProfile = async (token) => {
         if (!token) {
             setUser(null);
@@ -34,16 +29,15 @@ export const AuthProvider = ({ children }) => {
                 }
             });
             setUser(response.data);
-            // Сообщение о входе убрано отсюда, так как оно будет при авто-входе после регистрации
         } catch (error) {
             console.error("Ошибка загрузки профиля:", error);
-            if (accessToken) logout(); // Выходим, если токен недействителен, но только если он был
+            if (accessToken) logout(); 
         } finally {
             setLoading(false);
         }
     };
 
-    // Обновление токенов (используется для поддержания сессии)
+
     const refreshAuthToken = async () => {
         if (!refreshToken) return false;
 
@@ -63,11 +57,7 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    // ---------------------------------------------------------
-    // useEffects
-    // ---------------------------------------------------------
 
-    // 1. Начальная загрузка и проверка токенов
     useEffect(() => {
         if (accessToken) {
             fetchProfile(accessToken);
@@ -76,7 +66,7 @@ export const AuthProvider = ({ children }) => {
         }
     }, []);
 
-    // 2. Сохранение токенов в localStorage
+
     useEffect(() => {
         if (accessToken) {
             localStorage.setItem('accessToken', accessToken);
@@ -90,7 +80,6 @@ export const AuthProvider = ({ children }) => {
         }
     }, [accessToken, refreshToken]);
 
-    // 3. Автоматическое обновление токена (интервал)
     useEffect(() => {
         let intervalId;
         if (accessToken && refreshToken) {
@@ -104,11 +93,6 @@ export const AuthProvider = ({ children }) => {
         };
     }, [accessToken, refreshToken]);
 
-    // ---------------------------------------------------------
-    // Функции входа, выхода, регистрации
-    // ---------------------------------------------------------
-
-    // Функция входа
     const login = async (email, password) => {
         setLoading(true);
         try {
@@ -122,7 +106,6 @@ export const AuthProvider = ({ children }) => {
             setAccessToken(access_token);
             setRefreshToken(refresh_token);
 
-            // Сразу получаем профиль, используя новый токен
             await fetchProfile(access_token);
 
             message.success('Вход выполнен успешно!');
@@ -137,7 +120,7 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    // Функция выхода
+
     const logout = () => {
         setAccessToken(null);
         setRefreshToken(null);
@@ -145,7 +128,6 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         message.info('Вы вышли из системы.');
-        // Не обязательно, но полезно очистить дополнительные данные профиля
         Object.keys(localStorage).forEach(key => {
             if (key.startsWith('userProfileExtraData_')) {
                 localStorage.removeItem(key);
@@ -153,20 +135,17 @@ export const AuthProvider = ({ children }) => {
         });
     };
 
-    // Функция регистрации
+
     const register = async (email, password, name) => {
         try {
-            // 1. Создание пользователя
             await axios.post(USER_API_URL, {
                 email,
                 password,
                 name,
                 role: 'customer',
-                // Требуется "avatar", даже если это заглушка
                 avatar: 'https://api.lorem.space/image/face?w=120&h=120',
             });
 
-            // 2. АВТОМАТИЧЕСКИЙ ВХОД после успешной регистрации
             const loginSuccess = await login(email, password);
 
             if (loginSuccess) {
@@ -179,7 +158,6 @@ export const AuthProvider = ({ children }) => {
 
         } catch (error) {
             console.error("Ошибка регистрации:", error);
-            // API https://api.escuelajs.co/ часто возвращает ошибку, если email уже занят
             const defaultMessage = "Ошибка при регистрации. Возможно, Email уже занят или не соответствует требованиям.";
             const errorMessage = error.response?.data?.message || defaultMessage;
             message.error(errorMessage);

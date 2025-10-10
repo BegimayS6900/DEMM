@@ -21,7 +21,6 @@ const NavBar = () => {
       <header className="shadow-md sticky top-0 z-40">
         <div className="bg-[#213F74] text-white">
           <nav className="container mx-auto flex justify-between items-center px-4 py-2 max-w-7xl">
-            {/* --------- LEFT (Desktop menu) --------- */}
             <div className="hidden md:flex items-center space-x-6 text-base font-medium">
               <Link
                 to="/aktsii"
@@ -45,10 +44,7 @@ const NavBar = () => {
                 {t("Aksessuary")}
               </Link>
             </div>
-
-            {/* --------- RIGHT (icons + burger) --------- */}
             <div className="flex items-center gap-4 md:gap-6 ml-auto">
-              {/* ❤️ избранное */}
               <Link to="/favorites" className="relative p-2 hover:text-red-400">
                 <Heart size={24} />
                 {totalFavoritesItems > 0 && (
@@ -58,7 +54,6 @@ const NavBar = () => {
                 )}
               </Link>
 
-              {/* 🛒 корзина */}
               <Link to="/cart" className="relative p-2 hover:text-[#C6BCB2]">
                 <ShoppingCart size={24} />
                 {totalCartItems > 0 && (
@@ -67,8 +62,6 @@ const NavBar = () => {
                   </span>
                 )}
               </Link>
-
-              {/* 🍔 бургер (только на мобилке) */}
               <button
                 onClick={() => setMenuOpen(true)}
                 className="md:hidden p-2 text-white"
@@ -80,7 +73,6 @@ const NavBar = () => {
         </div>
       </header>
 
-      {/* --------- Mobile Menu (открывается после иконок) --------- */}
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );

@@ -1,4 +1,4 @@
-// Smesiteli.js
+
 import React, { useEffect, useState, useContext } from 'react';
 import { fetchShopItems } from '../../axios/index';
 import { Heart, ShoppingCart, Trash2 } from 'lucide-react';
@@ -8,21 +8,17 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const Aksessuary = () => {
-    // Initialize the translation function
     const { t, i18n } = useTranslation('translation');
     
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     
-    // Контекст корзины (Cart Context) - ЛОГИКА НЕ ИЗМЕНЕНА
     const { cartItems, addToCart, removeFromCart } = useContext(CartContext);
     
-    // Контекст избранного (Favorites Context) - ЛОГИКА НЕ ИЗМЕНЕНА
     const { favoritesItems, addToFavorites, removeFromFavorites, isFavorite } = useContext(FavoritesContext);
 
     useEffect(() => {
-        // Fetch items with ID range 81-100 - ЛОГИКА НЕ ИЗМЕНЕНА
         fetchShopItems()
             .then(response => {
                 const filteredItems = response.data.filter(item => item.id >= 81 && item.id <= 100);
@@ -30,7 +26,6 @@ const Aksessuary = () => {
                 setLoading(false);
             })
             .catch(() => {
-                // Use i18n key for error handling
                 setError('details.errorLoading');
                 setLoading(false);
             });
@@ -60,9 +55,9 @@ const Aksessuary = () => {
         }
     };
 
-    // Helper to format price based on current language for currency display - ЛОГИКА НЕ ИЗМЕНЕНА
+
     const formatPrice = (price) => {
-        // Determine locale based on i18n language, defaulting to 'ru-RU'
+
         const locale = i18n.language === 'kg' ? 'ru-RU' : `${i18n.language}-${i18n.language.toUpperCase()}`;
         return price.toLocaleString(locale, { style: 'currency', currency: 'RUB', minimumFractionDigits: 0 });
     };
@@ -74,7 +69,7 @@ const Aksessuary = () => {
         <div className="max-w-7xl mx-auto px-4 py-8">
             <h1 className="text-5xl text-[#213F74] font-bold mb-6">{t('Smesiteli')}</h1>
             
-            {/* АДАПТИРОВАННАЯ СЕТКА: 2 колонки по умолчанию, 4 колонки на больших экранах */}
+
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {items.map(item => {
                     const isInCart = isItemInCart(item.id);

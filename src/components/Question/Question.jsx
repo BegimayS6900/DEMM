@@ -5,7 +5,7 @@ import guestion from "../../assets/img/question.jpg";
 import { useTranslation } from "react-i18next";
 
 const FORMSPREE_FORM_ID = "mgvnlwez";
-const ACCENT_COLOR = "#C6BCB2"; // Определяем ваш акцентный цвет
+const ACCENT_COLOR = "#C6BCB2";
 
 const Question = ({ onOpenCallback }) => {
     const { t } = useTranslation("translation");
@@ -18,7 +18,6 @@ const Question = ({ onOpenCallback }) => {
     const [state, handleSubmitFormspree, resetForm] = useForm(FORMSPREE_FORM_ID);
     const [validationError, setValidationError] = useState("");
 
-    // Обработка успешной отправки Formspree
     useEffect(() => {
         if (state.succeeded) {
             setFormData({ name: "", phone: "", consent: false });
@@ -43,21 +42,18 @@ const Question = ({ onOpenCallback }) => {
     // Функция валидации
     const validateForm = () => {
         if (!formData.consent) {
-            // 💡 Используем t() для перевода ошибки
             setValidationError(t("validation.consent"));
             return false;
         }
 
         const name = formData.name.trim();
         if (name.length < 2) {
-            // 💡 Используем t() для перевода ошибки
             setValidationError(t("validation.nameLength"));
             return false;
         }
 
         const phone = formData.phone.replace(/[^\d]/g, '');
         if (phone.length < 7) {
-            // 💡 Используем t() для перевода ошибки
             setValidationError(t("validation.phoneInvalid"));
             return false;
         }
@@ -85,7 +81,6 @@ const Question = ({ onOpenCallback }) => {
                 backgroundImage: `url(${guestion})`,
             }}
         >
-            {/* Слой с градиентом */}
             <div
                 className="absolute inset-0"
                 style={{
@@ -93,45 +88,37 @@ const Question = ({ onOpenCallback }) => {
                 }}
             ></div>
 
-            {/* ✅ АДАПТАЦИЯ: Заменен 'container' на 'max-w-7xl' для унификации ширины */}
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
 
                 <div className="space-y-8 p-8 text-white rounded-lg">
                     <h2 className="text-3xl font-extrabold text-white">
-                        {/* 💡 Перевод: Остались вопросы? */}
                         {t("question.title")}
                     </h2>
                     <p className="text-lg text-gray-200">
-                        {/* 💡 Перевод: Подзаголовок */}
                         {t("question.subtitle")}
                     </p>
 
-                    {/* Сообщение об ошибке (Formspree ИЛИ ВАЛИДАЦИИ) */}
                     {((state.errors && state.errors.length > 0) || validationError) && (
                         <div className="p-4 bg-red-500/90 text-white rounded-lg">
                             <div className="flex items-center">
                                 <XCircle className="w-6 h-6 mr-2 flex-shrink-0" />
-                                {/* 💡 Перевод: Ошибка: */}
                                 <span className="font-semibold">{t("form.errorTitle")}</span>
                             </div>
                             <p className="text-sm mt-1">
                                 {validationError
-                                    ? validationError // validationError уже переведен через t() в validateForm
-                                    // 💡 Перевод: Ошибка Formspree
+                                    ? validationError 
                                     : t("form.formspreeError")
                                 }
                             </p>
                         </div>
                     )}
 
-                    {/* Форма */}
                     {!state.succeeded && (
                         <form onSubmit={handleSubmit} className="space-y-6 ">
 
                             {/* Ввод имени */}
                             <div>
                                 <label htmlFor="name" className="block text-lg font-medium text-white">
-                                    {/* 💡 Перевод: Ваше имя */}
                                     {t("form.nameLabel")}
                                 </label>
                                 <input
@@ -149,7 +136,6 @@ const Question = ({ onOpenCallback }) => {
                             {/* Ввод телефона */}
                             <div>
                                 <label htmlFor="phone" className="block text-lg font-medium text-white">
-                                    {/* 💡 Перевод: Номер телефона */}
                                     {t("form.phoneLabel")}
                                 </label>
                                 <input
@@ -177,20 +163,16 @@ const Question = ({ onOpenCallback }) => {
                                     className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                                 />
                                 <label htmlFor="consent" className="ml-2 text-lg text-gray-200 cursor-pointer">
-                                    {/* 💡 Перевод: Я согласен(на) с Политикой конфиденциальности. */}
                                     {t("form.consentLabel")}
                                 </label>
                             </div>
 
-                            {/* Кнопка отправки - СТИЛЬ ОСТАЛСЯ ВАШИМ */}
                             <div>
                                 <button
                                     type="submit"
                                     disabled={isProcessing || !formData.consent}
-                                    // 💡 Оригинальный стиль сохранен
                                     className={`w-full py-2 px-4 bg-[${ACCENT_COLOR}] text-white font-medium rounded-lg shadow-lg hover:bg-opacity-90 transition disabled:opacity-50 flex items-center justify-center`}
                                 >
-                                    {/* 💡 Перевод: Отправка... / Оставить заявку */}
                                     {state.submitting 
                                         ? t("form.submitting") 
                                         : t("form.submitButton")

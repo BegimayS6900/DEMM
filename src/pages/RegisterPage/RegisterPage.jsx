@@ -3,12 +3,12 @@ import { Form, Input, Button, Card, Typography } from 'antd';
 import { UserOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
 import { AuthContext } from '../../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
-import { useTranslation } from "react-i18next"; // 👈 Добавили i18n
+import { useTranslation } from "react-i18next"; 
 
 const { Title } = Typography;
 
 const RegisterPage = () => {
-    const { t } = useTranslation('translation'); // 👈 Инициализация i18n
+    const { t } = useTranslation('translation');
     const { register, isAuthenticated } = useContext(AuthContext);
     const navigate = useNavigate();
 
@@ -18,7 +18,7 @@ const RegisterPage = () => {
     }
 
     const onFinish = async (values) => {
-        // Успешная регистрация включает автоматический вход (см. AuthContext)
+
         const success = await register(values.email, values.password, values.name);
         if (success) {
             navigate('/profile');

@@ -8,7 +8,6 @@ export const OrderProvider = ({ children }) => {
         return saved ? JSON.parse(saved) : [];
     });
 
-    // сохраняем в localStorage при каждом изменении
     useEffect(() => {
         localStorage.setItem("orders", JSON.stringify(orders));
     }, [orders]);

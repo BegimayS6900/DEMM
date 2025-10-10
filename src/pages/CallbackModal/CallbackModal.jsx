@@ -1,14 +1,13 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-// useForm и логика формы УДАЛЕНЫ
+
 
 const CallbackModal = ({ isOpen, onClose, succeeded = false }) => {
   const { t } = useTranslation('translation');
 
-  // Логика автоматического закрытия после успеха
+
   useEffect(() => {
     if (succeeded) {
-      // Закрываем модалку через 3 секунды
       const timer = setTimeout(() => {
         onClose();
       }, 3000);
@@ -19,7 +18,6 @@ const CallbackModal = ({ isOpen, onClose, succeeded = false }) => {
 
   if (!isOpen) return null;
 
-  // Отображение сообщения об успехе
   if (succeeded) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
@@ -35,7 +33,6 @@ const CallbackModal = ({ isOpen, onClose, succeeded = false }) => {
     );
   }
 
-  // Заглушка для случая isOpen=true, но succeeded=false
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
       <div className="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative text-center">

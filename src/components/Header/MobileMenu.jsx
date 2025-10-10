@@ -11,7 +11,6 @@ const MobileMenu = ({ open, onClose }) => {
         <AnimatePresence>
             {open && (
                 <>
-                    {/* Overlay */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 0.5 }}
@@ -19,7 +18,6 @@ const MobileMenu = ({ open, onClose }) => {
                         className="fixed inset-0 bg-black z-40"
                         onClick={onClose}
                     />
-                    {/* Menu */}
                     <motion.div
                         initial={{ x: "100%" }}
                         animate={{ x: 0 }}

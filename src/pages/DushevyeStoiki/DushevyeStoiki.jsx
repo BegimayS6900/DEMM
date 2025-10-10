@@ -12,28 +12,23 @@ const DushevyeStoiki = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     
-    // Контекст корзины
     const { cartItems, addToCart, removeFromCart } = useContext(CartContext);
     
-    // Контекст избранного
+
     const { favoritesItems, addToFavorites, removeFromFavorites, isFavorite } = useContext(FavoritesContext);
 
     useEffect(() => {
         fetchShopItems()
             .then(response => {
-                // Фильтрация товаров (ID 41 по 60) - ЛОГИКА НЕ ИЗМЕНЕНА
                 const filteredItems = response.data.filter(item => item.id >= 41 && item.id <= 60);
                 setItems(filteredItems);
                 setLoading(false);
             })
             .catch(() => {
-                // Используем ключ локализации для ошибки
                 setError(t('details.errorLoading'));
                 setLoading(false);
             });
     }, [t]);
-
-    // --- ВСЯ ЛОГИКА НЕ ИЗМЕНЕНА ---
     const isItemInCart = (itemId) => {
         return cartItems.some(cartItem => String(cartItem.id) === String(itemId));
     };
@@ -58,16 +53,13 @@ const DushevyeStoiki = () => {
         }
     };
 
-    // Используем ключи локализации для статусов
     if (loading) return <div className="text-center py-10 text-gray-500">{t('details.loading')}</div>;
     if (error) return <div className="text-center py-10 text-red-500">{error}</div>;
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-8">
-            {/* Используем ключ локализации для заголовка */}
             <h1 className="text-5xl text-[#213F74] font-bold mb-6">{t('DushevyeStoiki')}</h1>
             
-            {/* АДАПТИРОВАННАЯ СЕТКА (как в Акциях): 2 колонки по умолчанию и до 4-х на больших экранах */}
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {items.map(item => {
                     const isInCart = isItemInCart(item.id);
@@ -87,11 +79,9 @@ const DushevyeStoiki = () => {
                                             className="w-full h-80 object-cover"
                                         />
                                     )}
-                                    {/* КНОПКА СЕРДЕЧКО */}
                                     <button
                                         className="absolute top-2 left-2 bg-white rounded-full p-1 hover:bg-gray-100 shadow-md z-10"
                                         onClick={(e) => handleToggleFavorite(e, item)}
-                                        // Используем ключ локализации для aria-label
                                         aria-label={t(isInFavorites ? 'favorites.remove' : 'favorites.add')}
                                     >
                                         <Heart
@@ -101,7 +91,6 @@ const DushevyeStoiki = () => {
                                             strokeWidth={1.5}
                                         />
                                     </button>
-                                    {/* Бейджик Скидка */}
                                     {item.skidka && Number(item.skidka) > 0 && (
                                         <span className="absolute top-2 right-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded z-10">
                                             -{item.skidka}%
@@ -112,7 +101,6 @@ const DushevyeStoiki = () => {
                                 <div className="p-4 flex flex-col flex-grow">
                                     <h2 className="text-lg font-semibold mb-1 group-hover:text-[#213F74] transition duration-200">{item.name || item.proizvoditel}</h2>
                                     <p className="text-gray-600 text-sm mb-3">
-                                        {/* Используем ключ локализации для "Производитель" */}
                                         {t('details.manufacturer')}: <span className="font-medium">{item.proizvoditel}</span>
                                     </p>
 
@@ -126,8 +114,6 @@ const DushevyeStoiki = () => {
                                             {discountedPrice.toLocaleString('ru-RU')} ₽
                                         </div>
                                     </div>
-
-                                    {/* ОСНОВНАЯ КНОПКА КОРЗИНЫ */}
                                     <button
                                         onClick={(e) => handleCartButtonClick(e, item)}
                                         className={`flex items-center justify-center gap-2 w-full px-4 py-2 text-sm font-bold text-white rounded-full shadow transition duration-300 ${
@@ -136,7 +122,6 @@ const DushevyeStoiki = () => {
                                                 : 'bg-[#213F74] hover:bg-[#002D79]' 
                                         }`}
                                     >
-                                        {/* Используем ключи локализации для текста кнопок */}
                                         {isInCart ? (
                                             <>
                                                 <Trash2 size={18} />

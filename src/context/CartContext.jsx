@@ -1,22 +1,17 @@
 import React, { createContext, useState, useEffect } from "react";
 
-// Создаем контекст
 export const CartContext = createContext();
 
-// Провайдер
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
-    // Загружаем корзину из localStorage при старте
     const saved = localStorage.getItem("cartItems");
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Сохраняем корзину в localStorage при изменениях
   useEffect(() => {
     localStorage.setItem("cartItems", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  // Добавить в корзину
   const addToCart = (item) => {
     setCartItems((prev) => {
       const existing = prev.find((i) => i.id === item.id);
@@ -29,12 +24,12 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  // Удалить из корзины
+
   const removeFromCart = (id) => {
     setCartItems((prev) => prev.filter((i) => i.id !== id));
   };
 
-  // Изменить количество
+
   const updateItemQuantity = (id, quantity) => {
     setCartItems((prev) =>
       prev.map((i) =>
@@ -43,7 +38,7 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  // Очистить корзину
+
   const clearCart = () => {
     setCartItems([]);
   };

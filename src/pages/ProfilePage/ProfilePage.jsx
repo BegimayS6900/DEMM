@@ -11,7 +11,7 @@ import {
     Form,
     Input,
     message,
-    Grid, // <--- ДОБАВЛЕНО ДЛЯ АДАПТИВНОСТИ
+    Grid,
 } from 'antd';
 import {
     UserOutlined,
@@ -28,11 +28,11 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
 
 const { Title, Text } = Typography;
-const { useBreakpoint } = Grid; // <--- ХУК ДЛЯ АДАПТИВНОСТИ
+const { useBreakpoint } = Grid; 
 const PROFILE_DATA_STORAGE_KEY = 'userProfileExtraData';
 
 const ProfilePage = () => {
-    const screens = useBreakpoint(); // <--- ПОЛУЧАЕМ БРЕЙКПОИНТЫ
+    const screens = useBreakpoint(); 
     const { t } = useTranslation('translation');
     const { user, loading, logout, isAuthenticated } = useContext(AuthContext);
     const { orders, clearOrders } = useContext(OrderContext);
@@ -107,28 +107,27 @@ const ProfilePage = () => {
         setIsModalVisible(false);
     };
 
-    // АДАПТИВНЫЕ СТИЛИ
-    const pagePadding = screens.md ? '50px' : '20px'; // 768px и выше: 50px, ниже: 20px
+
+    const pagePadding = screens.md ? '50px' : '20px';
     const profileCardMargin = screens.md ? '0 auto' : '0';
     const orderCardMargin = screens.md ? '40px auto 0' : '20px 0 0';
 
     return (
         <div style={{ padding: pagePadding, background: '#f0f2f5', minHeight: '80vh' }}>
-            {/* --- Блок профиля --- */}
             <Card
                 title={
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Title level={screens.sm ? 3 : 4} style={{ margin: 0 }}> {/* Адаптивный заголовок */}
+                        <Title level={screens.sm ? 3 : 4} style={{ margin: 0 }}>
                             {t('profile.title')}
                         </Title>
                         <Button
                             icon={<EditOutlined />}
                             onClick={showModal}
                             type="primary"
-                            size={screens.sm ? 'middle' : 'small'} // Адаптивный размер кнопки
+                            size={screens.sm ? 'middle' : 'small'}
                             style={{ background: '#213F74', borderColor: '#213F74' }}
                         >
-                            {screens.sm && t('profile.editButton')} {/* Скрываем текст на 360px */}
+                            {screens.sm && t('profile.editButton')}
                         </Button>
                     </div>
                 }
@@ -141,12 +140,12 @@ const ProfilePage = () => {
             >
                 <div style={{ textAlign: 'center', marginBottom: 30 }}>
                     <Avatar
-                        size={screens.sm ? 100 : 80} // Адаптивный размер аватара
+                        size={screens.sm ? 100 : 80}
                         src={currentAvatar}
                         icon={<UserOutlined />}
                         style={{ border: '4px solid #213F74' }}
                     />
-                    <Title level={screens.sm ? 4 : 5} style={{ marginTop: 15 }}> {/* Адаптивный заголовок */}
+                    <Title level={screens.sm ? 4 : 5} style={{ marginTop: 15 }}> 
                         {user.name}
                     </Title>
                     <Text type="secondary">{user.email}</Text>
@@ -155,7 +154,7 @@ const ProfilePage = () => {
                 <Descriptions 
                     bordered 
                     column={1} 
-                    size={screens.sm ? "middle" : "small"} // Адаптивный размер Descriptions
+                    size={screens.sm ? "middle" : "small"}
                     title={t('profile.dataTitle')}
                 >
                     <Descriptions.Item label={t('profile.labelPhone')}>
@@ -181,11 +180,10 @@ const ProfilePage = () => {
                 </Button>
             </Card>
 
-            {/* --- Блок истории заказов --- */}
             <Card
                 title={
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: screens.sm ? 18 : 16, fontWeight: 600, color: '#213F74' }}> {/* Адаптивный размер текста */}
+                        <span style={{ fontSize: screens.sm ? 18 : 16, fontWeight: 600, color: '#213F74' }}>
                             <ShoppingOutlined /> {t('orders.title')}
                         </span>
                         {orders.length > 0 && (
@@ -200,13 +198,13 @@ const ProfilePage = () => {
                     margin: orderCardMargin,
                     boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
                     borderRadius: 12,
-                    padding: screens.sm ? 16 : 8, // Адаптивный padding
+                    padding: screens.sm ? 16 : 8, 
                 }}
             >
                 {orders.length === 0 ? (
                     <Empty description={t('orders.empty')} />
                 ) : (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: screens.sm ? 20 : 15 }}> {/* Адаптивный gap */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: screens.sm ? 20 : 15 }}> 
                         {orders.map((order) => (
                             <div
                                 key={order.id}
@@ -214,7 +212,7 @@ const ProfilePage = () => {
                                     border: '1px solid #e0e0e0',
                                     borderRadius: 10,
                                     background: '#fff',
-                                    padding: screens.sm ? 20 : 15, // Адаптивный padding
+                                    padding: screens.sm ? 20 : 15, 
                                     boxShadow: '0 2px 6px rgba(0,0,0,0.05)',
                                 }}
                             >
@@ -248,7 +246,7 @@ const ProfilePage = () => {
                                                 display: 'flex',
                                                 justifyContent: 'space-between',
                                                 padding: '6px 0',
-                                                fontSize: screens.sm ? 15 : 14, // Адаптивный font-size
+                                                fontSize: screens.sm ? 15 : 14, 
                                             }}
                                         >
                                             <span>{item.name}</span>
@@ -262,7 +260,7 @@ const ProfilePage = () => {
                                 <div
                                     style={{
                                         display: 'flex',
-                                        flexDirection: screens.sm ? 'row' : 'column', // На 360px делаем вертикально
+                                        flexDirection: screens.sm ? 'row' : 'column', 
                                         justifyContent: 'space-between',
                                         alignItems: screens.sm ? 'center' : 'flex-start',
                                         marginTop: 10,
@@ -281,7 +279,6 @@ const ProfilePage = () => {
                 )}
             </Card>
 
-            {/* --- Модальное окно редактирования --- */}
             <Modal
                 title={t('modal.title2')}
                 open={isModalVisible}
