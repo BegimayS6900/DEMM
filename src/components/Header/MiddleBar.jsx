@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import logo from "../../../public/logo.svg";
@@ -43,6 +43,7 @@ const MiddleBar = () => {
     },
     [query]
   );
+
 
   return (
     <div className="bg-white border-b relative">
@@ -123,11 +124,14 @@ const MiddleBar = () => {
                     key={item.id}
                     to={`/item/${item.id}`}
                     className="flex items-center p-2 border-b hover:bg-gray-100 last:border-b-0"
-                    onClick={() => setResults([])}
+                    onClick={() => {
+                      setResults([])
+                      setQuery("")
+                    }}
                   >
                     {item.image && (
                       <img
-                        src={item.image}
+                        src={item.image[0]}
                         alt={item.name}
                         className="w-10 h-10 object-cover rounded mr-3 flex-shrink-0"
                       />

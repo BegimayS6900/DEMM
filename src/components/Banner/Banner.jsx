@@ -37,13 +37,6 @@ const Banner = () => {
                     </SwiperSlide>
                 ))}
             </Swiper>
-
-            {/*
-                ✅ АДАПТАЦИЯ: Удален класс 'container-md', 
-                используется стандартный контейнер для выравнивания контента
-                с хедером и остальными секциями (предполагая max-w-7xl используется
-                на всем сайте для центрирования большого контента).
-            */}
             <div className="absolute inset-0 bg-black/20 flex items-end pb-8 sm:pb-12 lg:pb-[60px] z-10">
                 <div className="max-w-7xl mx-auto px-4 text-white w-full"> 
                     <h1 className="text-3xl md:text-5xl lg:text-[56px] font-bold leading-tight mb-3 lg:mb-4">

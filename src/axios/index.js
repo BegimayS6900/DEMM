@@ -6,7 +6,6 @@ const api = axios.create({
     baseURL: API_URL,
 });
 
-// Добавляем параметр category к запросу
 export const fetchShopItems = (category) => {
     const params = category ? { category: category } : {};
     return api.get('/', { params });

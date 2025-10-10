@@ -39,7 +39,6 @@ const CartPage = () => {
         </div>
       ) : (
         <div className="grid lg:grid-cols-3 gap-6 md:gap-10">
-          {/* Левая часть (товары) */}
           <div className="lg:col-span-2 space-y-4 md:space-y-6">
             {cartItems.map((item) => (
               <CartItem
@@ -50,8 +49,6 @@ const CartPage = () => {
               />
             ))}
           </div>
-
-          {/* Правая часть (итог) */}
           <CartSummary
             cartItems={cartItems}
             clearCart={clearCart}
@@ -59,8 +56,6 @@ const CartPage = () => {
           />
         </div>
       )}
-
-      {/* модалка */}
       {isOrderModalOpen && (
         <OrderModal
           cartItems={cartItems}
@@ -73,8 +68,6 @@ const CartPage = () => {
           }}
         />
       )}
-
-      {/* уведомление */}
       {success && (
         <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-green-600 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg shadow-lg flex items-center gap-2 animate-fade-in">
           <CheckCircle size={22} />
@@ -87,17 +80,12 @@ const CartPage = () => {
   );
 };
 
-// ====================================================================
-// CartItem Component
-// ====================================================================
-
 const CartItem = ({ item, updateQuantity, remove }) => {
   const { t } = useTranslation("translation");
   const totalPrice = item.price * item.quantity;
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 p-4 md:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 md:gap-6">
-      {/* Левая часть — картинка + информация */}
       <div className="flex items-start gap-4 flex-1">
         <Link
           to={`/item/${item.id}`}
@@ -127,10 +115,7 @@ const CartItem = ({ item, updateQuantity, remove }) => {
           </p>
         </div>
       </div>
-
-      {/* Правая часть — количество и итог */}
       <div className="flex items-center justify-between sm:justify-end flex-wrap gap-3 sm:gap-6 w-full sm:w-auto">
-        {/* Количество */}
         <div className="flex border border-gray-300 rounded-md overflow-hidden">
           <button
             onClick={() =>
@@ -156,8 +141,6 @@ const CartItem = ({ item, updateQuantity, remove }) => {
             +
           </button>
         </div>
-
-        {/* Цена и крестик */}
         <div className="flex items-center gap-2">
           <p
             className={`font-extrabold text-base sm:text-lg text-[${PRIMARY_COLOR}]`}
@@ -176,11 +159,6 @@ const CartItem = ({ item, updateQuantity, remove }) => {
   );
 };
 
-
-
-// ====================================================================
-// CartSummary Component
-// ====================================================================
 
 const CartSummary = ({ cartItems, clearCart, openModal }) => {
   const { t } = useTranslation("translation");

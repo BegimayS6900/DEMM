@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
-// 💡 Добавлен useTranslation
 import { useTranslation } from 'react-i18next'; 
 import { fetchShopItems } from '../../axios/index';
 import { CartContext } from '../../context/CartContext'; 
 import { ShoppingCart, Trash2, ChevronLeft, ChevronRight } from 'lucide-react'; 
 
 const Details = () => {
-    // 💡 Инициализация useTranslation
     const { t } = useTranslation('translation');
     
     const { id } = useParams();
@@ -17,12 +15,9 @@ const Details = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [activeIndex, setActiveIndex] = useState(0); 
-
-    // Проверяем, находится ли текущий товар в корзине
     const isItemInCart = cartItems.some(cartItem => cartItem.id == item?.id);
 
     useEffect(() => {
-        // Логика загрузки данных
         fetchShopItems()
             .then(response => {
                 const foundItem = response.data.find(item => item.id == id);
@@ -31,20 +26,17 @@ const Details = () => {
                     setItem(foundItem);
                     setActiveIndex(0); 
                 } else {
-                    // 💡 Перевод: Товар не найден
                     setError(t("details.errorNotFound"));
                 }
                 setLoading(false);
             })
             .catch(() => {
-                // 💡 Перевод: Ошибка при загрузке данных
                 setError(t("details.errorLoading"));
                 setLoading(false);
             });
-    }, [id, t]); // 💡 Добавлен t в зависимости, чтобы избежать ESLint предупреждения
+    }, [id, t]);
     
     useEffect(() => {
-        // Сброс активного индекса, если изображений стало меньше
         if (item && item.image && item.image.length > 0) {
             if (activeIndex >= item.image.length) {
                 setActiveIndex(0);
@@ -77,7 +69,7 @@ const Details = () => {
     };
 
     if (loading) return <div className="text-center py-10 text-gray-500">
-        {/* 💡 Перевод: Загрузка... */}
+
         {t("details.loading")}
     </div>;
     if (error) return <div className="text-center py-10 text-red-500">{error}</div>;

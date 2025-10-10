@@ -18,8 +18,6 @@ import LoginPage from '../pages/LoginPage/LoginPage';
 import RegisterPage from '../pages/RegisterPage/RegisterPage';
 import CartPage from '../components/CartPage/CartPage';
 import Details from '../components/Details/Details';
-
-// Общие
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
 import PersonalCabinet from '../pages/PersonalCabinet/PersonalCabinet';
 import ProfilePage from '../pages/ProfilePage/ProfilePage';
@@ -36,9 +34,6 @@ const App = () => {
                         <Route path="/" element={<Layout />} >
                             <Route index element={<HomePage />} />
                             <Route path="/about" element={<AboutUsPage />} />
-                            
-                            {/* ЭТА СТРОКА УДАЛЕНА: <Route path="/oplata" element={<CallbackModal />} /> */}
-                            
                             <Route path="/shop" element={<ShopPage />} />
                             <Route path="/smesiteli" element={<Smesiteli />} />
                             <Route path="/dushevye-sistemy" element={<DushevyeSistemy />} />
@@ -49,11 +44,8 @@ const App = () => {
                             <Route path="/item/:id" element={<Details />} />
                             <Route path="/cart" element={<CartPage />} />
                             <Route path="/favorites" element={<FavoritesPage />} />
-
                             <Route path="/login" element={<LoginPage />} />
                             <Route path="/register" element={<RegisterPage />} />
-
-                            {/* Защищенный маршрут для профиля */}
                             <Route
                                 path="/profile"
                                 element={

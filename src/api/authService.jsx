@@ -1,10 +1,7 @@
-// src/api/authService.js
-
 import axios from 'axios';
 
 const API_URL = 'https://api.escuelajs.co/api/v1';
 
-// 1. Управление токенами
 const TokenService = {
   getAccessToken: () => localStorage.getItem('accessToken'),
   getRefreshToken: () => localStorage.getItem('refreshToken'),
@@ -18,7 +15,6 @@ const TokenService = {
   },
 };
 
-// 2. Создание экземпляра Axios с перехватчиками
 const apiInstance = axios.create({
   baseURL: API_URL,
   headers: {
@@ -26,7 +22,6 @@ const apiInstance = axios.create({
   },
 });
 
-// Перехватчик запросов: добавляет Access Token
 apiInstance.interceptors.request.use(
   (config) => {
     const token = TokenService.getAccessToken();
@@ -38,13 +33,11 @@ apiInstance.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Перехватчик ответов: обрабатывает ошибку 401 и обновляет токен
 apiInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
 
-    // Если ошибка 401 и это не повторный запрос и не запрос на логин/регистрацию/рефреш
     if (
       error.response.status === 401 &&
       !originalRequest._retry &&
@@ -56,7 +49,6 @@ apiInstance.interceptors.response.use(
       try {
         const refreshToken = TokenService.getRefreshToken();
         if (refreshToken) {
-          // Запрос нового токена
           const rs = await apiInstance.post('/auth/refresh-token', {
             refreshToken,
           });
@@ -65,12 +57,10 @@ apiInstance.interceptors.response.use(
 
           TokenService.setTokens(newAccessToken, newRefreshToken);
 
-          // Повторяем исходный запрос с новым токеном
           originalRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
           return apiInstance(originalRequest);
         }
       } catch (_error) {
-        // Если обновление токена не удалось, выходим из системы
         TokenService.removeTokens();
         window.location.href = '/login'; 
         return Promise.reject(_error);
@@ -81,7 +71,6 @@ apiInstance.interceptors.response.use(
   }
 );
 
-// 3. Функции API
 const AuthService = {
   login: async (email, password) => {
     try {
@@ -94,9 +83,8 @@ const AuthService = {
     }
   },
 
-  // Используем POST /api/v1/users для создания пользователя (регистрации)
   register: async (name, email, password) => {
-    const avatar = 'https://picsum.photos/800'; // Требуется URL аватара
+    const avatar = 'https://picsum.photos/800'; 
     try {
       const response = await apiInstance.post('/users/', { name, email, password, avatar });
       return response.data;

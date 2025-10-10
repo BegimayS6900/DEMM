@@ -32,7 +32,6 @@ const OrderModal = ({ cartItems, onClose, onSuccess }) => {
 
   useEffect(() => {
     if (profileReady && user && extraData && cartItems.length > 0) handleAutoOrder();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profileReady, user, extraData, cartItems]);
 
   const handleAutoOrder = async () => {
@@ -90,7 +89,6 @@ const OrderModal = ({ cartItems, onClose, onSuccess }) => {
     handleAutoOrder();
   };
 
-  // 📱 Адаптивный экран ожидания для profileReady
   if (profileReady) {
     return (
       <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 px-2 sm:px-4">
@@ -104,7 +102,6 @@ const OrderModal = ({ cartItems, onClose, onSuccess }) => {
     );
   }
 
-  // 📱 Адаптивная форма
   return (
     <div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50 px-2 sm:px-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md md:max-w-lg p-4 sm:p-6 md:p-8 relative mx-auto">
