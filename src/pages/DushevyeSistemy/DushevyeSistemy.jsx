@@ -138,7 +138,7 @@ const DushevyeSistemy = () => {
                                         ) : (
                                             <>
                                                 <ShoppingCart size={18} />
-                                                {t('details.addToCart')}
+                                                {t('smesiteli.addCart', 'Добавить')}
                                             </>
                                         )}
                                     </button>

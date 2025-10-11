@@ -24,7 +24,7 @@ const Aktsii = () => {
                 setLoading(false);
             })
             .catch(() => {
-                setError(t('details.errorLoading')); 
+                setError(t('details.errorLoading'));
                 setLoading(false);
             });
     }, [t]);
@@ -63,14 +63,14 @@ const Aktsii = () => {
 
     if (items.length === 0) {
 
-        return <div className="text-center py-10 text-gray-700 text-xl">{t('Aktsii.noItems', 'Сейчас нет акционных товаров.')}</div>; 
+        return <div className="text-center py-10 text-gray-700 text-xl">{t('Aktsii.noItems', 'Сейчас нет акционных товаров.')}</div>;
     }
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-8">
 
             <h1 className="text-5xl text-[#213F74] font-bold mb-6">{t('Aktsii')}</h1>
-            
+
 
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {items.map(item => {
@@ -89,7 +89,7 @@ const Aktsii = () => {
                                         <img
                                             src={Array.isArray(item.image) ? item.image[0] : item.image}
                                             alt={item.name || item.proizvoditel}
-                                            className="w-full h-80 object-cover" 
+                                            className="w-full h-80 object-cover"
                                             onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/400x320/808080/FFFFFF?text=No+Image"; }}
                                         />
                                     )}
@@ -125,17 +125,16 @@ const Aktsii = () => {
                                                 {originalPrice.toLocaleString('ru-RU')} ₽
                                             </div>
                                         )}
-                                        <div className="text-xl font-bold text-red-600"> 
+                                        <div className="text-xl font-bold text-red-600">
                                             {discountedPrice.toLocaleString('ru-RU')} ₽
                                         </div>
                                     </div>
                                     <button
                                         onClick={(e) => handleCartButtonClick(e, item)}
-                                        className={`flex items-center justify-center gap-2 w-full px-4 py-2 text-sm font-bold text-white rounded-full shadow transition duration-300 ${
-                                            isInCart
+                                        className={`flex items-center justify-center gap-2 w-full px-4 py-2 text-sm font-bold text-white rounded-full shadow transition duration-300 ${isInCart
                                                 ? 'bg-green-600 hover:bg-green-700'
                                                 : 'bg-[#213F74] hover:bg-[#002D79]'
-                                        }`}
+                                            }`}
                                     >
                                         {isInCart ? (
                                             <>
@@ -145,7 +144,7 @@ const Aktsii = () => {
                                         ) : (
                                             <>
                                                 <ShoppingCart size={18} />
-                                                {t('details.addToCart')}
+                                                {t('smesiteli.addCart', 'Добавить')}
                                             </>
                                         )}
                                     </button>

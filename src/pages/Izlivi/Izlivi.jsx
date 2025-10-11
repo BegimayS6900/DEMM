@@ -131,7 +131,7 @@ const Izlivi = () => {
                                         ) : (
                                             <>
                                                 <ShoppingCart size={18} />
-                                                {t('card.add')} 
+                                                {t('smesiteli.addCart', 'Добавить')} 
                                             </>
                                         )}
                                     </button>

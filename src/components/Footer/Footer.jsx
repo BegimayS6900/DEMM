@@ -13,7 +13,7 @@ const Footer = () => {
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-y-8 gap-x-6 md:gap-x-8">
 
                     <div className="flex flex-col items-start space-y-4">
-                        <img src={logo} alt="" />
+                        <img src={logo} alt="/" />
                         <a
                             href="https://wa.me/996703427992"
                             target="_blank"
@@ -44,7 +44,6 @@ const Footer = () => {
                             <ul className="space-y-2 text-gray-600">
                                 <li><a href="#" className="hover:text-[#002D79] transition text-sm">{t("Aktsii")}</a></li>
                                 <li><a href="/about" className="hover:text-[#002D79] transition text-sm">{t("about.title")}</a></li>
-                                <li><a href="/oplata" className="hover:text-[#002D79] transition text-sm">{t("footer.delivery")}</a></li>
                                 <li><a href="/shop" className="hover:text-[#002D79] transition text-sm">{t("ShopPage")}</a></li>
                             </ul>
                         </div>
@@ -53,6 +52,7 @@ const Footer = () => {
                         <a href="tel:+996703427992" className="block font-semibold text-xl sm:text-lg text-[#213F74]">
                             +996 703 42 79 92
                         </a>
+                        
                     </div>
                 </div>
             </div>
